@@ -1,0 +1,357 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #102b46, #1d5472);
+  color: #172b3b;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.auth-card, .dashboard {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 18px 55px #061a2c55;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  color: white;
+  background: #1675a8;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.logo.small {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  font-size: 23px;
+}
+
+h1 {
+  text-align: center;
+  margin: 8px 0;
+  color: #102b46;
+}
+
+.tagline {
+  text-align: center;
+  color: #648093;
+  margin: 8px 0 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: #eef4f7;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #496273;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: #1675a8;
+  color: white;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d4e0e7;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfdfe;
+}
+
+input:focus {
+  border-color: #1675a8;
+  box-shadow: 0 0 0 3px #1675a822;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #1675a8;
+  color: white;
+  font-weight: bold;
+}
+
+.primary:disabled {
+  opacity: .6;
+}
+
+.message {
+  min-height: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #1675a8;
+}
+
+.message.error {
+  color: #c62828;
+}
+
+.secure {
+  text-align: center;
+  color: #78909c;
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+footer {
+  color: #d9e8ef;
+  font-size: 12px;
+  padding: 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logout {
+  border: 1px solid #d4e0e7;
+  background: white;
+  border-radius: 9px;
+  padding: 10px 15px;
+  color: #24516a;
+}
+
+.dashboard h1 {
+  margin-top: 30px;
+}
+
+.profile {
+  text-align: center;
+  padding: 22px 10px;
+  background: #f3f8fb;
+  border-radius: 16px;
+}
+
+.avatar {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  border-radius: 50%;
+  background: #1675a8;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.profile h2 {
+  margin-bottom: 5px;
+  font-size: 19px;
+}
+
+.profile p {
+  color: #668092;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e2f5eb;
+  color: #207346;
+  font-size: 12px;
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff8e8;
+  color: #6d5520;
+  font-size: 14px;
+}
+
+.notice p {
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 380px) {
+  .auth-card, .dashboard {
+    padding: 21px;
+  }
+}
+
+.call-panel {
+  margin-top: 24px;
+  padding-top: 10px;
+}
+
+.call-member,
+.incoming-call,
+.active-call {
+  background: #f1f7fa;
+  border: 1px solid #dce9ef;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.call-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.call-buttons button,
+.incoming-call button {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  font-weight: bold;
+}
+
+.call-audio {
+  background: #16835d;
+}
+
+.call-video {
+  background: #1675a8;
+}
+
+.call-reject {
+  background: #c0392b;
+}
+
+.active-call video {
+  width: 100%;
+  max-height: 260px;
+  background: #102b46;
+  border-radius: 12px;
+  margin-top: 10px;
+  object-fit: cover;
+}
+
+.active-call #localCallVideo {
+  max-height: 120px;
+}
+
+.call-member p,
+.incoming-call p {
+  overflow-wrap: anywhere;
+}
+
+/* SafeConnect Group Calling - separate styles */
+#safeGroupPanel {
+  margin-top: 28px;
+}
+
+#safeGroupPanel #groupCallList .call-member {
+  border-left: 4px solid #16835d;
+  margin: 14px 0;
+}
+
+#safeGroupPanel #groupCallMessage {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+#safeGroupPanel #activeGroupCall .active-call {
+  border: 1px solid #b8d7e5;
+  padding: 16px;
+  margin-top: 18px;
+}
+
+#groupRemoteMedia,
+#groupLocalMedia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#groupRemoteMedia video,
+#groupLocalMedia video {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: 280px;
+  object-fit: cover;
+  background: #102b46;
+  border-radius: 12px;
+}
+
+#groupLocalMedia video {
+  max-height: 150px;
+}
+
+#safeGroupPanel button {
+  cursor: pointer;
+}
+
+#safeGroupPanel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  #safeGroupPanel .call-buttons {
+    gap: 10px;
+  }
+
+  #safeGroupPanel .call-buttons button {
+    min-width: 100%;
+    padding: 13px;
+  }
+
+  #safeGroupPanel #activeGroupCall .active-call {
+    padding: 12px;
+  }
+}
