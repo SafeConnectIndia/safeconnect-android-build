@@ -261,12 +261,24 @@ async function getMedia(type) {
     throw new Error("Camera and microphone require HTTPS or localhost.");
   }
 
-  return navigator.mediaDevices.getUserMedia({
-    audio: true,
-    video: type === "video"
-      ? { facingMode: "user" }
-      : false
-  });
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      audio: true,
+      video: type === "video"
+        ? { facingMode: "user" }
+        : false
+    });
+  } catch (error) {
+    console.error("SafeConnect media permission diagnostic:", {
+      name: error.name,
+      message: error.message,
+      origin: location.origin,
+      secureContext: window.isSecureContext
+    });
+    throw new Error(
+      `Media permission error: ${error.name || "Unknown"} - ${error.message || "No details"} | Origin: ${location.origin}`
+    );
+  }
 }
 
 function createPeer(type) {
