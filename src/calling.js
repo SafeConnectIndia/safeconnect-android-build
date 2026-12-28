@@ -373,6 +373,7 @@ async function acceptCall(user, callId) {
   state.role = "callee";
   state.localUid = user.uid;
   activeCall = state;
+  try {
 
   state.localStream = await getMedia(call.type);
 
@@ -410,6 +411,10 @@ async function acceptCall(user, callId) {
   renderActiveCall("Connected");
   attachStreams();
   showMessage("Call accepted.");
+  } catch (error) {
+    if (activeCall === state) cleanupCall();
+    throw error;
+  }
 }
 
 async function rejectCall(callId) {
