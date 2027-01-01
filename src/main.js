@@ -25,6 +25,7 @@ import { initCalling } from "./calling.js";
 import { initGroupCalling } from "./group-calling.js";
 import { initPushNotifications, removePushRegistration } from "./push-notifications.js";
 import "./style.css";
+import { initPhoneTab } from "./phone-ui.js";
 
 const root = document.getElementById("app");
 const PRIMARY_ADMIN_UID = "coZ6AbqqX0Yo6VUUDRyjsFbSlkp2";
@@ -135,20 +136,38 @@ async function renderDashboard(user) {
           <button id="logout" class="logout">Logout</button>
         </div>
 
-        <h1>Welcome to SafeConnect</h1>
-        <p class="tagline">Stay Connected. Stay Safe.</p>
-
-        <div class="profile">
-          <div class="avatar">${escapeHTML((user.displayName || user.email || "S").charAt(0).toUpperCase())}</div>
-          <h2>${escapeHTML(user.displayName || "SafeConnect Member")}</h2>
-          <p>${escapeHTML(user.email || "")}</p>
-          <span class="status">Account authenticated</span>
+        <div class="app-heading">
+          <div><p class="eyebrow">PRIVATE FAMILY NETWORK</p><h1>SafeConnect</h1><p class="tagline">Stay Connected. Stay Safe.</p></div>
+          <button id="logout" class="logout">Logout</button>
         </div>
-
-        <div id="familyArea" class="notice">Loading family details...</div>
+        <nav class="bottom-tabs" aria-label="Main navigation">
+          <button id="phoneTab" class="bottom-tab active" type="button"><span>⌕</span>Phone</button>
+          <button id="safetyTab" class="bottom-tab" type="button"><span>⌂</span>SafeConnect</button>
+        </nav>
+        <section id="phoneScreen" class="screen active" aria-label="Phone">
+          <div id="phoneApp"></div>
+        </section>
+        <section id="safetyScreen" class="screen" aria-label="SafeConnect">
+          <div class="profile compact-profile">
+            <div class="avatar">${escapeHTML((user.displayName || user.email || "S").charAt(0).toUpperCase())}</div>
+            <div><h2>${escapeHTML(user.displayName || "SafeConnect Member")}</h2><p>${escapeHTML(user.email || "")}</p><span class="status">Account authenticated</span></div>
+          </div>
+          <div id="familyArea" class="notice">Loading family details...</div>
+        </section>
       </section>
     </main>
   `;
+
+  const switchScreen = screen => {
+    const phone = screen === "phone";
+    document.getElementById("phoneScreen").classList.toggle("active", phone);
+    document.getElementById("safetyScreen").classList.toggle("active", !phone);
+    document.getElementById("phoneTab").classList.toggle("active", phone);
+    document.getElementById("safetyTab").classList.toggle("active", !phone);
+  };
+  document.getElementById("phoneTab").onclick = () => switchScreen("phone");
+  document.getElementById("safetyTab").onclick = () => switchScreen("safety");
+  initPhoneTab(document.getElementById("phoneApp"));
 
   document.getElementById("logout").onclick = async () => {
     await removePushRegistration();
