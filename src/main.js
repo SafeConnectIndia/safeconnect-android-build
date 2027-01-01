@@ -131,11 +131,6 @@ async function renderDashboard(user) {
   root.innerHTML = `
     <main class="page">
       <section class="dashboard">
-        <div class="top">
-          <div class="logo small">S</div>
-          <button id="logout" class="logout">Logout</button>
-        </div>
-
         <div class="app-heading">
           <div><p class="eyebrow">PRIVATE FAMILY NETWORK</p><h1>SafeConnect</h1><p class="tagline">Stay Connected. Stay Safe.</p></div>
           <button id="logout" class="logout">Logout</button>

@@ -21,7 +21,7 @@ export function initPhoneTab(root) {
         <button class="phone-subtab" data-view="contacts">Contacts</button>
       </div>
       <section class="phone-view active" data-panel="dialer">
-        <div class="dial-display"><span>Enter phone number</span><input id="simNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " aria-label="Phone number"></div>
+        <div class="dial-display"><span>Enter phone number</span><input id="simNumber" type="tel" inputmode="none" autocomplete="off" placeholder=" " aria-label="Phone number"></div>
         <div class="dial-grid">
           ${["1","2","3","4","5","6","7","8","9","*","0","#"].map(n=>`<button class="dial-key" data-digit="${n}">${n}<small>${({"2":"ABC","3":"DEF","4":"GHI","5":"JKL","6":"MNO","7":"PQRS","8":"TUV","9":"WXYZ"}[n]||"")}</small></button>`).join("")}
         </div>
@@ -52,9 +52,9 @@ export function initPhoneTab(root) {
   root.querySelectorAll(".phone-subtab").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.view)));
   root.querySelector(".dial-grid").addEventListener("click",e=>{
     const key=e.target.closest("[data-digit]");
-    if(key){number.value+=key.dataset.digit;number.focus();}
+    if(key){number.value+=key.dataset.digit;}
   });
-  root.querySelector("#clearNumber").onclick=()=>{number.value=number.value.slice(0,-1);number.focus();};
+  root.querySelector("#clearNumber").onclick=()=>{number.value=number.value.slice(0,-1);};
   const makeCall = raw => {
     const value=String(raw||"").trim();
     if(!value) return;
@@ -92,7 +92,6 @@ export function initPhoneTab(root) {
   window.safeconnectSetDialNumber = value => {
     number.value = String(value || "");
     openView("dialer");
-    number.focus();
   };
   renderLists();
 }
