@@ -84,5 +84,10 @@ export function initPhoneTab(root) {
     const call=e.target.closest("[data-call-number]");
     if(call) makeCall(call.dataset.callNumber);
   });
+  window.safeconnectSetDialNumber = value => {
+    number.value = String(value || "");
+    openView("dialer");
+    number.focus();
+  };
   renderLists();
 }
