@@ -446,3 +446,160 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .list-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#193544;color:var(--cyan);font-weight:800}
 .list-call{border:0;background:transparent;color:var(--green);font-size:20px}
 @media(max-width:480px){.page{padding:10px}.dashboard{padding:17px;border-radius:20px}.auth-card{padding:21px}.app-heading h1{font-size:23px}.compact-profile{padding:14px}.call-buttons{gap:10px}#safeGroupPanel .call-buttons button{min-width:100%;padding:13px}.dial-grid{gap:8px}.dial-key{border-radius:13px}}
+
+
+/* Premium family communication UI - 2027 */
+:root{
+  --bg:#07090f;--surface:#101522;--surface2:#171e2d;--line:#273044;
+  --muted:#9aa6ba;--text:#f7f8fc;--cyan:#8be9ff;--blue:#739cff;
+  --green:#38d99b;--gold:#e8c58b;
+}
+body{
+  background:radial-gradient(ellipse at 50% -18%,#263452 0%,#101522 38%,#07090f 78%);
+  color:var(--text);
+}
+.page{justify-content:flex-start;min-height:100dvh;padding:12px 12px 24px}
+.dashboard{
+  width:100%;max-width:520px;min-height:calc(100dvh - 24px);
+  padding:18px 16px 24px;margin:0 auto 12px;
+  border:1px solid #ffffff12;border-radius:30px;
+  background:linear-gradient(160deg,#121827f5,#0b0f18f8);
+  box-shadow:0 28px 90px #0009;
+}
+.app-heading{padding:5px 2px 12px}
+.app-heading h1{font-size:25px;font-weight:750;letter-spacing:-.045em}
+.eyebrow{color:#a8c6ff;font-size:9px;letter-spacing:.2em}
+.app-heading .tagline{color:#8d9ab0}
+.logout{border:1px solid #ffffff16;background:#ffffff08;color:#dfe7f5;border-radius:14px}
+.bottom-tabs{
+  position:sticky;top:6px;z-index:20;display:grid;grid-template-columns:1fr 1fr;
+  gap:7px;margin:12px 0 18px;padding:6px;border:1px solid #ffffff12;
+  border-radius:19px;background:#080c14eF;backdrop-filter:blur(18px);
+}
+.bottom-tab{padding:12px 8px;border-radius:14px;color:#98a4b8;font-size:13px}
+.bottom-tab span{font-size:21px}
+.bottom-tab.active{
+  color:#f4f7ff;background:linear-gradient(135deg,#344b73,#273651);
+  box-shadow:inset 0 0 0 1px #9dbbff35,0 5px 18px #0005;
+}
+.phone-shell{padding:3px 0 10px}
+.phone-title-row{margin:5px 2px 18px}
+.phone-title-row h2{font-size:30px;letter-spacing:-.05em}
+.phone-live-dot{background:#102b25;color:#65e5b5;border:1px solid #38d99b30}
+.phone-tabs{
+  gap:4px;padding:5px;border-radius:15px;background:#080c14;
+  border:1px solid #ffffff12;margin-bottom:18px
+}
+.phone-subtab{padding:12px 4px;font-size:12px;border-radius:11px}
+.phone-subtab.active{background:#283b5d;color:#dce8ff}
+.dial-display{
+  min-height:96px;margin:0 4px 18px;padding:10px 0;
+  border:1px solid #ffffff10;border-radius:20px;background:linear-gradient(145deg,#151d2b,#0d121d);
+}
+.dial-display span{font-size:11px;color:#8795aa;letter-spacing:.04em}
+.dial-display input{font-size:31px;font-weight:500;letter-spacing:.045em;color:#fff}
+.dial-grid{max-width:350px;gap:11px}
+.dial-key{
+  aspect-ratio:1.16;border-radius:50%;border:1px solid #ffffff13;
+  background:linear-gradient(150deg,#202a3c,#121a29);
+  color:#f5f7fc;font-size:27px;font-weight:550;
+  box-shadow:0 7px 18px #0005,inset 0 1px #ffffff0a;
+}
+.dial-key small{color:#9caac0;font-size:9px;margin-top:3px}
+.dial-key:active{background:#354d75;border-color:#a9c4ff;transform:scale(.96)}
+.dial-actions{gap:32px;margin:22px 0 10px}
+.round-action{width:54px;height:54px}
+.call-action{
+  width:68px;height:68px;color:#06150f;
+  background:linear-gradient(145deg,#6cf0bd,#16b981);
+  box-shadow:0 10px 28px #18c98a45;
+}
+.secondary-action{background:#202a3a;color:#e0e8f6;border:1px solid #ffffff16}
+.phone-hint{color:#8290a5;font-size:11px;margin:13px auto}
+.phone-list{gap:9px}
+.phone-list-item{
+  padding:14px;border-radius:16px;background:linear-gradient(145deg,#151e2d,#0e1420);
+  border:1px solid #ffffff10;min-height:66px;
+}
+.list-avatar{width:42px;height:42px;background:#273955;color:#d9e6ff}
+.list-call{color:#69dfb0}
+.contact-add{padding:13px;border:1px solid #ffffff12;border-radius:17px;background:#101725}
+.contact-add input{background:#080e18;border-color:#ffffff15}
+.small-primary{background:#283e60;color:#e4edff}
+.compact-profile,.profile,.notice,.call-member,.incoming-call{
+  background:linear-gradient(145deg,#151e2d,#0d1420);
+  border:1px solid #ffffff12;color:var(--text);border-radius:18px;
+}
+.notice{padding:18px}
+.notice h2,.notice h3{color:#f3f6fc}
+.notice p{color:#aab5c7}
+#safeCallPanel,#callHistoryPanel,#safeGroupPanel{
+  margin-top:18px;padding:17px;border:1px solid #ffffff12;border-radius:22px;
+  background:linear-gradient(155deg,#141d2b,#0c121d);
+}
+#safeCallPanel h2,#callHistoryPanel h2,#safeGroupPanel h2{font-size:20px}
+#callMembers{display:grid;grid-template-columns:1fr;gap:9px}
+#callMembers .call-member{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+  margin:0;padding:14px;border-radius:16px;background:#111a28;
+}
+#callMembers .call-member strong{font-size:14px}
+#callMembers .call-member p{grid-column:1;color:#9ba9bd;font-size:11px;margin:0}
+#callMembers .call-buttons{grid-column:2;grid-row:1 / span 2;margin:0;gap:6px}
+#callMembers .call-buttons button{min-width:0;padding:10px 11px;font-size:11px;border-radius:12px}
+#incomingCalls:empty,#activeCallArea:empty{display:none}
+.call-member p,.incoming-call p{color:#aab5c7}
+.call-audio{background:linear-gradient(135deg,#1b8d69,#176b56)}
+.call-video{background:linear-gradient(135deg,#426ec2,#304f91)}
+.call-reject{background:linear-gradient(135deg,#c34d61,#8e3048)}
+/* Full-screen incoming and active call experience */
+#activeCallArea .active-call,
+#incomingCalls .incoming-call{
+  position:fixed;inset:0;z-index:10000;margin:0;padding:
+    max(42px,env(safe-area-inset-top)) 26px max(34px,env(safe-area-inset-bottom));
+  width:100%;height:100dvh;max-height:none;overflow:auto;border:0;border-radius:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;background:
+    radial-gradient(ellipse at 50% 15%,#344c70 0%,#172338 35%,#080c14 78%);
+  box-shadow:none;
+}
+#activeCallArea .active-call h3,#incomingCalls .incoming-call h3{
+  font-size:26px;letter-spacing:-.04em;margin:10px 0;color:#fff
+}
+#activeCallArea .active-call>p,#incomingCalls .incoming-call>p{
+  color:#c1cce0;font-size:15px;margin:8px 0 24px
+}
+#activeCallArea .active-call video{
+  width:min(100%,430px);max-height:48dvh;object-fit:cover;border-radius:24px;
+  background:#03060b;border:1px solid #ffffff18;margin:12px 0;
+}
+#activeCallArea .active-call #localCallVideo{
+  position:absolute;top:max(60px,env(safe-area-inset-top));right:18px;
+  width:104px;height:148px;max-height:148px;border-radius:18px;
+  border:2px solid #ffffff55;z-index:2;
+}
+#activeCallArea .active-call .call-buttons,
+#incomingCalls .incoming-call .call-buttons{
+  width:min(100%,390px);display:flex;justify-content:center;gap:18px;
+  margin-top:28px;
+}
+#activeCallArea .active-call .call-buttons button,
+#incomingCalls .incoming-call button{
+  min-width:0;min-height:58px;padding:14px 20px;border-radius:18px;
+  font-size:14px;box-shadow:0 8px 24px #0004
+}
+#activeCallArea .active-call .call-buttons [data-action="end"],
+#incomingCalls .incoming-call .call-reject{background:#c83e53}
+#incomingCalls .incoming-call .call-audio{background:#20a977}
+#callMessage{color:#b9c7dc}
+@media(max-width:480px){
+  .page{padding:0}
+  .dashboard{min-height:100dvh;border-radius:0;border:0;padding:14px 14px max(20px,env(safe-area-inset-bottom))}
+  .dial-grid{gap:9px;max-width:340px}
+  .dial-key{aspect-ratio:1.12;font-size:25px}
+  #callMembers .call-member{grid-template-columns:1fr}
+  #callMembers .call-member p,#callMembers .call-buttons{grid-column:1;grid-row:auto}
+  #callMembers .call-buttons button{flex:1}
+  #activeCallArea .active-call .call-buttons,#incomingCalls .incoming-call .call-buttons{gap:10px}
+  #activeCallArea .active-call .call-buttons button,#incomingCalls .incoming-call button{flex:1;padding:13px 9px}
+}
