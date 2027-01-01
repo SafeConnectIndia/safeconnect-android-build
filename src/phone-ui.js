@@ -63,7 +63,12 @@ export function initPhoneTab(root) {
     const history=read(HISTORY_KEY);
     history.unshift({number:value,name:found?.name||"",time:new Date().toLocaleString()});
     write(HISTORY_KEY,history.slice(0,100));
-    window.location.href="tel:"+encodeURIComponent(value);
+    const nativeDialer = window.Capacitor?.Plugins?.PhoneDialer;
+    if (nativeDialer?.call) {
+      nativeDialer.call({ number: value }).catch(error => alert(error?.message || "Could not place SIM call."));
+    } else {
+      window.location.href="tel:"+encodeURIComponent(value);
+    }
   };
   root.querySelector("#simCall").onclick=()=>makeCall(number.value);
   root.querySelector("#saveContact").onclick=()=>{
