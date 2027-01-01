@@ -3,6 +3,7 @@ package com.safeconnect.family;
 import android.app.role.RoleManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -40,8 +41,29 @@ public class MainActivity extends BridgeActivity {
         }
 
         if (savedInstanceState == null) {
-            getWindow().getDecorView().postDelayed(this::requestDefaultDialerOnce, 700);
+            getWindow().getDecorView().postDelayed(() -> { requestDefaultDialerOnce(); forwardDialIntent(getIntent()); }, 700);
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        forwardDialIntent(intent);
+    }
+
+    private void forwardDialIntent(Intent intent) {
+        if (intent == null || !Intent.ACTION_DIAL.equals(intent.getAction())) return;
+        Uri data = intent.getData();
+        String number = data == null ? "" : data.getSchemeSpecificPart();
+        if (number == null) number = "";
+        final String safeNumber = org.json.JSONObject.quote(number);
+        getWindow().getDecorView().postDelayed(() -> {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().evaluateJavascript(
+                    "window.safeconnectSetDialNumber && window.safeconnectSetDialNumber(" + safeNumber + ")", null);
+            }
+        }, 900);
     }
 
     private void requestDefaultDialerOnce() {
