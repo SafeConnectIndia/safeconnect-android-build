@@ -603,3 +603,31 @@ body{
   #activeCallArea .active-call .call-buttons,#incomingCalls .incoming-call .call-buttons{gap:10px}
   #activeCallArea .active-call .call-buttons button,#incomingCalls .incoming-call button{flex:1;padding:13px 9px}
 }
+
+
+/* Family area: compact, scannable member cards instead of long text blocks */
+#familyArea>strong{display:block;color:#a8c6ff;font-size:10px;letter-spacing:.18em;margin-bottom:8px}
+#familyArea>h2{font-size:25px;margin:4px 0 10px}
+#familyArea>h3{font-size:17px;margin:18px 0 10px}
+#familyArea>p{color:#aab5c7;font-size:13px;margin:7px 0}
+#familyArea>hr{margin:18px 0;border-color:#ffffff12}
+#membersArea,#memberFamilyList,#requestsArea{display:grid;gap:9px}
+#membersArea .profile,#memberFamilyList .profile,#requestsArea .profile{
+  display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;
+  gap:3px 12px;padding:13px;text-align:left;border-radius:16px;
+  background:linear-gradient(145deg,#151e2d,#0d1420);border:1px solid #ffffff12;
+}
+#membersArea .avatar,#memberFamilyList .avatar,#requestsArea .avatar{
+  grid-column:1;grid-row:1 / span 4;width:42px;height:42px;margin:0;font-size:17px
+}
+#membersArea .profile h3,#memberFamilyList .profile h3,#requestsArea .profile h3{
+  margin:0;font-size:14px
+}
+#membersArea .profile p,#memberFamilyList .profile p,#requestsArea .profile p{
+  margin:0;font-size:11px;color:#9ba9bd
+}
+#membersArea .profile .status,#memberFamilyList .profile .status{justify-self:start;font-size:10px;padding:5px 9px}
+#membersArea .removeMember,#requestsArea .approveMember{grid-column:2;justify-self:start;margin-top:5px}
+#familyArea form{margin-top:12px}
+#familyArea .primary{margin-top:12px}
+#familyArea .status{margin-top:8px}
