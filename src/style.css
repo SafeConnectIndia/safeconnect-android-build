@@ -631,3 +631,42 @@ body{
 #familyArea form{margin-top:12px}
 #familyArea .primary{margin-top:12px}
 #familyArea .status{margin-top:8px}
+
+
+/* SafeConnect compact phone layout: keep the complete dial pad visible */
+html,body,#app{width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.page{min-height:100dvh;justify-content:flex-start;align-items:stretch;padding:0}
+.dashboard{width:100%;max-width:520px;min-height:100dvh;margin:0 auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom));border-radius:0;overflow-x:clip}
+.app-heading{min-width:0}
+.app-heading>div{min-width:0}
+.app-heading .tagline{margin-bottom:0}
+.bottom-tabs{margin:12px 0 12px}
+.phone-shell{width:100%;max-width:100%;padding:0}
+.phone-title-row{margin:2px 0 10px}
+.phone-tabs{margin-bottom:10px}
+.dial-display{min-height:56px;margin-bottom:9px}
+.dial-display input{width:100%;padding:5px 8px;font-size:clamp(20px,6vw,26px)}
+.dial-grid{width:100%;max-width:360px;gap:7px}
+.dial-key{width:100%;aspect-ratio:1.35;min-height:0;border-radius:16px;font-size:clamp(22px,6vw,26px)}
+.dial-actions{margin:10px 0 4px;gap:22px}
+.round-action{width:48px;height:48px}
+.call-action{width:58px;height:58px}
+.phone-hint{margin:7px auto 0}
+.phone-view{min-width:0}
+.phone-list-item{min-width:0}
+@media(max-height:700px){
+  .dashboard{padding-top:9px}
+  .app-heading h1{font-size:22px}
+  .bottom-tabs{margin:8px 0}
+  .phone-title-row{margin:0 0 7px}
+  .phone-tabs{margin-bottom:7px}
+  .dial-display{min-height:45px;margin-bottom:6px}
+  .dial-grid{gap:5px;max-width:320px}
+  .dial-key{aspect-ratio:1.5;border-radius:13px;font-size:22px}
+  .dial-key small{font-size:7px}
+  .dial-actions{margin:7px 0 2px}
+  .round-action{width:43px;height:43px}
+  .call-action{width:52px;height:52px}
+  .phone-hint{font-size:10px;margin-top:4px}
+}
