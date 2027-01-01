@@ -24,6 +24,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(PhoneDialerPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
